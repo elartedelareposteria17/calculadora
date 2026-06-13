@@ -1,0 +1,290 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{max-width:380px;padding:1rem;font-family:var(--font-sans)}
+.hdr{text-align:center;padding:1rem 0 1.5rem}
+.hdr h1{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.hdr p{font-size:13px;color:var(--color-text-secondary);margin-top:4px}
+.snav{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:1.5rem}
+.sdot{width:28px;height:28px;border-radius:50%;border:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--color-text-secondary);background:var(--color-background-secondary)}
+.sdot.active{background:#533AB7;border-color:#533AB7;color:#fff}
+.sdot.done{background:#1D9E75;border-color:#1D9E75;color:#fff}
+.sline{flex:1;height:0.5px;background:var(--color-border-tertiary);max-width:24px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.ctitle{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.csub{font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem}
+.fl{font-size:13px;color:var(--color-text-secondary);margin-bottom:6px;margin-top:10px}
+.fr{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.fr input{flex:1}
+.fr span{font-size:13px;color:var(--color-text-secondary);white-space:nowrap}
+.ilist{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.iitem{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.iname{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.isub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.icost{font-size:14px;font-weight:500;color:#533AB7;margin-right:8px}
+.dbtn{background:none;border:none;cursor:pointer;padding:4px;color:var(--color-text-secondary);font-size:16px;border-radius:4px}
+.dbtn:hover{color:#E24B4A}
+.aform{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;margin-bottom:10px}
+.ag2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.ml{font-size:11px;color:var(--color-text-secondary);margin-bottom:3px}
+.ml+input,.ml+select{font-size:13px;width:100%}
+.btnp{width:100%;padding:12px;border-radius:var(--border-radius-md);background:#533AB7;color:#fff;border:none;font-size:15px;font-weight:500;cursor:pointer;margin-top:6px}
+.btnp:hover{background:#3C3489}
+.btnp:active{transform:scale(0.98)}
+.btno{width:100%;padding:10px;border-radius:var(--border-radius-md);background:transparent;border:0.5px solid var(--color-border-secondary);color:var(--color-text-primary);font-size:14px;cursor:pointer;margin-top:6px}
+.btno:hover{background:var(--color-background-secondary)}
+.btns{padding:6px 12px;border-radius:var(--border-radius-md);background:#533AB7;color:#fff;border:none;font-size:13px;cursor:pointer;width:100%}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.met{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px}
+.mlbl{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.mval{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.tcard{background:#EEEDFE;border:0.5px solid #AFA9EC;border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.trow{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.tlbl{font-size:14px;color:#3C3489}
+.tval{font-size:14px;font-weight:500;color:#3C3489}
+.tbig{font-size:22px;font-weight:500;color:#26215C}
+.tdiv{height:0.5px;background:#AFA9EC;margin:10px 0}
+.qpill{display:inline-block;background:#E1F5EE;color:#0F6E56;font-size:12px;padding:3px 10px;border-radius:999px;margin:2px;cursor:pointer;border:0.5px solid #9FE1CB}
+.qpill:hover{background:#9FE1CB}
+.wbox{background:#FAEEDA;border:0.5px solid #FAC775;border-radius:var(--border-radius-md);padding:10px 12px;font-size:13px;color:#633806;margin-bottom:10px}
+.sbox{background:#E1F5EE;border:0.5px solid #9FE1CB;border-radius:var(--border-radius-md);padding:10px 12px;font-size:13px;color:#085041;margin-bottom:10px}
+.hidden{display:none}
+.panel{animation:fi 0.2s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.sdiv{height:0.5px;background:var(--color-border-tertiary);margin:12px 0}
+.cprev{font-size:12px;color:#533AB7;margin-bottom:8px;min-height:16px}
+.qwrap{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+</style>
+<h2 class="sr-only">Calculadora de costos para repostería — 4 pasos para calcular el precio de venta de tus postres.</h2>
+<div class="app">
+<div class="hdr">
+<h1>🎂 Calculadora de repostería</h1>
+<p>Calcula el precio justo para tus postres en 4 pasos</p>
+</div>
+<div class="snav">
+<div class="sdot active" id="d1">1</div><div class="sline"></div>
+<div class="sdot" id="d2">2</div><div class="sline"></div>
+<div class="sdot" id="d3">3</div><div class="sline"></div>
+<div class="sdot" id="d4">4</div>
+</div>
+
+<div class="panel" id="s1">
+<div class="card">
+<p class="ctitle">✏️ Paso 1 — ¿Qué vas a hacer?</p>
+<p class="csub">Escribe el nombre y cuántas piezas produces</p>
+<p class="fl">Nombre del producto</p>
+<input type="text" id="pn" placeholder="Ej: Pastel de chocolate, galletas..." style="width:100%;margin-bottom:12px;" />
+<p class="fl">Número de piezas o porciones que produce la receta</p>
+<div class="fr"><input type="number" id="pz" min="1" value="1" /><span>piezas</span></div>
+</div>
+<button class="btnp" onclick="goS(2)">Siguiente →</button>
+</div>
+
+<div class="panel hidden" id="s2">
+<div class="card">
+<p class="ctitle">🧾 Paso 2 — Ingredientes</p>
+<p class="csub">Agrega cada ingrediente y cuánto usas</p>
+<p style="font-size:12px;color:var(--color-text-secondary);margin-bottom:6px;">Toca para agregar rápido:</p>
+<div class="qwrap">
+<span class="qpill" onclick="qa('Harina','kg',25,1)">🌾 Harina</span>
+<span class="qpill" onclick="qa('Azúcar','kg',20,1)">🍚 Azúcar</span>
+<span class="qpill" onclick="qa('Mantequilla','kg',90,1)">🧈 Mantequilla</span>
+<span class="qpill" onclick="qa('Huevo','pieza',4,1)">🥚 Huevo</span>
+<span class="qpill" onclick="qa('Leche','litro',25,1)">🥛 Leche</span>
+<span class="qpill" onclick="qa('Chocolate','kg',150,1)">🍫 Chocolate</span>
+<span class="qpill" onclick="qa('Crema','litro',60,1)">Crema</span>
+<span class="qpill" onclick="qa('Vainilla','ml',80,250)">Vainilla</span>
+</div>
+<div class="sdiv"></div>
+<div class="aform">
+<p style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px;">Agregar ingrediente</p>
+<div class="ag2">
+<div><p class="ml">Ingrediente</p><input type="text" id="in" placeholder="Harina..." /></div>
+<div><p class="ml">Unidad de compra</p><select id="uc"><option>kg</option><option>g</option><option>litro</option><option>ml</option><option>pieza</option><option>paquete</option></select></div>
+</div>
+<div class="ag2">
+<div><p class="ml">Precio de compra ($)</p><input type="number" id="pc" placeholder="25" min="0" /></div>
+<div><p class="ml">Cantidad comprada</p><input type="number" id="cc" placeholder="1" min="0" step="any" /></div>
+</div>
+<div class="ag2">
+<div><p class="ml">Uso en receta</p><input type="number" id="iu" placeholder="0.25" min="0" step="any" /></div>
+<div><p class="ml">Unidad de uso</p><select id="uu"><option>kg</option><option>g</option><option>litro</option><option>ml</option><option>pieza</option><option>taza</option><option>cucharada</option><option>cucharadita</option></select></div>
+</div>
+<div class="cprev" id="cpv"></div>
+<button class="btns" onclick="addI()">+ Agregar ingrediente</button>
+</div>
+<div class="ilist" id="il"></div>
+<p id="iem" style="font-size:13px;color:var(--color-text-secondary);text-align:center;padding:12px 0;">Aún no hay ingredientes</p>
+<div class="sdiv"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;">
+<span style="font-size:13px;color:var(--color-text-secondary);">Total ingredientes:</span>
+<span style="font-size:16px;font-weight:500;color:#533AB7;" id="ti">$0.00</span>
+</div>
+</div>
+<button class="btnp" onclick="goS(3)">Siguiente →</button>
+<button class="btno" onclick="goS(1)">← Atrás</button>
+</div>
+
+<div class="panel hidden" id="s3">
+<div class="card">
+<p class="ctitle">⏱️ Paso 3 — Tiempo y gastos extras</p>
+<p class="csub">Tu tiempo también tiene valor</p>
+<p class="fl">Tu tarifa por hora de trabajo</p>
+<div class="fr"><input type="number" id="th" value="50" min="0" /><span>$/hora</span></div>
+<p class="fl">Horas dedicadas a esta receta</p>
+<div class="fr"><input type="number" id="hs" value="1" min="0" step="0.5" /><span>horas</span></div>
+<div class="sdiv"></div>
+<p class="fl">Gas / electricidad</p>
+<div class="fr"><input type="number" id="ge" value="0" min="0" /><span>$</span></div>
+<p class="fl">Empaque / cajas / bolsas</p>
+<div class="fr"><input type="number" id="em" value="0" min="0" /><span>$</span></div>
+<p class="fl">Otros gastos</p>
+<div class="fr"><input type="number" id="ot" value="0" min="0" /><span>$</span></div>
+</div>
+<button class="btnp" onclick="goS(4)">Ver resultado →</button>
+<button class="btno" onclick="goS(2)">← Atrás</button>
+</div>
+
+<div class="panel hidden" id="s4">
+<div class="card">
+<p class="ctitle">📊 Paso 4 — Tu precio de venta</p>
+<p class="csub" id="rn">Resultado del cálculo</p>
+</div>
+<div class="mgrid">
+<div class="met"><p class="mlbl">Ingredientes</p><p class="mval" id="ri">$0</p></div>
+<div class="met"><p class="mlbl">Tu tiempo</p><p class="mval" id="rt">$0</p></div>
+<div class="met"><p class="mlbl">Extras</p><p class="mval" id="re">$0</p></div>
+<div class="met"><p class="mlbl">Costo total</p><p class="mval" id="rc">$0</p></div>
+</div>
+<div class="card" style="margin-bottom:1rem;">
+<p style="font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px;">¿Cuánto quieres ganar?</p>
+<p class="fl">Porcentaje de ganancia: <strong id="gv">40</strong>%</p>
+<input type="range" min="5" max="200" value="40" id="gs" style="width:100%;margin-bottom:8px;" oninput="upd()" />
+<div style="display:flex;justify-content:space-between;"><span style="font-size:11px;color:var(--color-text-secondary);">5% mínimo</span><span style="font-size:11px;color:var(--color-text-secondary);">200% premium</span></div>
+</div>
+<div class="tcard">
+<div class="trow"><span class="tlbl">Costo por pieza</span><span class="tval" id="rcp">$0.00</span></div>
+<div class="trow"><span class="tlbl">Ganancia por pieza</span><span class="tval" id="rgp">$0.00</span></div>
+<div class="tdiv"></div>
+<div class="trow"><span class="tlbl" style="font-size:16px;font-weight:500;color:#3C3489;">Precio de venta</span><span class="tbig" id="rpv">$0.00</span></div>
+<div class="trow" style="margin-top:6px;"><span class="tlbl">Si vendes las <span id="rpz">1</span> piezas, ganas</span><span class="tval" style="color:#1D9E75;" id="rgt">$0.00</span></div>
+</div>
+<div id="alerta"></div>
+<div class="card">
+<p style="font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px;">Desglose de costos</p>
+<div id="rdsg" style="font-size:13px;color:var(--color-text-secondary);line-height:1.9;"></div>
+</div>
+<button class="btnp" onclick="sendPrompt('Mi producto de repostería se llama ' + (document.getElementById(\'pn\').value||\'sin nombre\') + ' y cuesta $' + document.getElementById(\'rpv\').textContent + ' por pieza. Dame consejos para mejorar mis ganancias y cómo ponerle precio en el mercado.')">💡 Dame consejos para mejorar mis ganancias ↗</button>
+<button class="btno" onclick="reset()">+ Nueva receta</button>
+</div>
+</div>
+
+<script>
+const ING=[];
+const U2K={kg:1,g:0.001,litro:1,ml:0.001,pieza:1,paquete:1,taza:0.24,cucharada:0.015,cucharadita:0.005};
+function norm(q,from,to){return q*(U2K[from]||1)/(U2K[to]||1);}
+function goS(n){
+  for(let i=1;i<=4;i++){
+    document.getElementById('s'+i).classList.add('hidden');
+    const d=document.getElementById('d'+i);
+    d.classList.remove('active','done');
+    if(i<n)d.classList.add('done');
+    else if(i===n)d.classList.add('active');
+  }
+  document.getElementById('s'+n).classList.remove('hidden');
+  if(n===4)upd();
+  window.scrollTo(0,0);
+}
+function qa(nom,uc,pc,cc){
+  document.getElementById('in').value=nom;
+  document.getElementById('uc').value=uc;
+  document.getElementById('pc').value=pc;
+  document.getElementById('cc').value=cc;
+  document.getElementById('uu').value=uc;
+  document.getElementById('iu').value='';
+  prev();
+}
+function prev(){
+  const pc=parseFloat(document.getElementById('pc').value)||0;
+  const cc=parseFloat(document.getElementById('cc').value)||1;
+  const iu=parseFloat(document.getElementById('iu').value)||0;
+  const uc=document.getElementById('uc').value;
+  const uu=document.getElementById('uu').value;
+  const el=document.getElementById('cpv');
+  if(pc>0&&cc>0&&iu>0){
+    const c=(pc/cc)*norm(iu,uu,uc);
+    el.textContent='≈ Costo en receta: $'+c.toFixed(2);
+  } else el.textContent='';
+}
+['pc','cc','iu'].forEach(id=>document.getElementById(id).addEventListener('input',prev));
+document.getElementById('uc').addEventListener('change',prev);
+document.getElementById('uu').addEventListener('change',prev);
+function addI(){
+  const nom=document.getElementById('in').value.trim();
+  const pc=parseFloat(document.getElementById('pc').value);
+  const cc=parseFloat(document.getElementById('cc').value);
+  const iu=parseFloat(document.getElementById('iu').value);
+  const uc=document.getElementById('uc').value;
+  const uu=document.getElementById('uu').value;
+  if(!nom||!pc||!cc||!iu){alert('Completa todos los campos');return;}
+  const c=(pc/cc)*norm(iu,uu,uc);
+  ING.push({nom,pc,cc,uc,iu,uu,c});
+  rend();
+  document.getElementById('in').value='';
+  document.getElementById('pc').value='';
+  document.getElementById('cc').value='';
+  document.getElementById('iu').value='';
+  document.getElementById('cpv').textContent='';
+}
+function rend(){
+  const el=document.getElementById('il');
+  const em=document.getElementById('iem');
+  const tot=ING.reduce((s,i)=>s+i.c,0);
+  document.getElementById('ti').textContent='$'+tot.toFixed(2);
+  if(!ING.length){el.innerHTML='';em.style.display='block';return;}
+  em.style.display='none';
+  el.innerHTML=ING.map((i,x)=>`<div class="iitem"><div style="flex:1"><p class="iname">${i.nom}</p><p class="isub">${i.iu}${i.uu} · $${i.pc}/${i.cc}${i.uc}</p></div><span class="icost">$${i.c.toFixed(2)}</span><button class="dbtn" onclick="del(${x})">🗑</button></div>`).join('');
+}
+function del(x){ING.splice(x,1);rend();}
+function upd(){
+  const pz=parseInt(document.getElementById('pz').value)||1;
+  const th=parseFloat(document.getElementById('th').value)||0;
+  const hs=parseFloat(document.getElementById('hs').value)||0;
+  const ge=parseFloat(document.getElementById('ge').value)||0;
+  const em=parseFloat(document.getElementById('em').value)||0;
+  const ot=parseFloat(document.getElementById('ot').value)||0;
+  const g=parseInt(document.getElementById('gs').value)||40;
+  document.getElementById('gv').textContent=g;
+  const ci=ING.reduce((s,i)=>s+i.c,0);
+  const ct2=th*hs;
+  const ce=ge+em+ot;
+  const tot=ci+ct2+ce;
+  const cp=tot/pz;
+  const gp=cp*(g/100);
+  const pv=cp+gp;
+  const gt=gp*pz;
+  document.getElementById('ri').textContent='$'+ci.toFixed(2);
+  document.getElementById('rt').textContent='$'+ct2.toFixed(2);
+  document.getElementById('re').textContent='$'+ce.toFixed(2);
+  document.getElementById('rc').textContent='$'+tot.toFixed(2);
+  document.getElementById('rcp').textContent='$'+cp.toFixed(2);
+  document.getElementById('rgp').textContent='$'+gp.toFixed(2);
+  document.getElementById('rpv').textContent='$'+pv.toFixed(2);
+  document.getElementById('rpz').textContent=pz;
+  document.getElementById('rgt').textContent='$'+gt.toFixed(2);
+  const nombre=document.getElementById('pn').value||'tu producto';
+  document.getElementById('rn').textContent=nombre+' · '+pz+' pieza'+(pz!==1?'s':'');
+  const alerta=document.getElementById('alerta');
+  if(g<20)alerta.innerHTML='<div class="wbox">⚠️ Margen muy bajo. Se recomienda al menos 30–40% para cubrir imprevistos.</div>';
+  else if(g>=60)alerta.innerHTML='<div class="sbox">✅ ¡Buen margen! Tu precio cubre costos y te deja ganancia real.</div>';
+  else alerta.innerHTML='';
+  const pct=(v)=>tot>0?((v/tot)*100).toFixed(0)+'%':'0%';
+  document.getElementById('rdsg').innerHTML=
+    `Ingredientes: $${ci.toFixed(2)} (${pct(ci)} del costo)<br>`+
+    `Mano de obra: $${ct2.toFixed(2)} (${pct(ct2)} del costo)<br>`+
+    `Gastos extra: $${ce.toFixed(2)} (${pct(ce)} del costo)<br>`+
+    `Ganancia ${g}%: $${gp.toFixed(2)} por pieza`;
+}
+function reset(){ING.length=0;rend();document.getElementById('pn').value='';document.getElementById('pz').value=1;document.getElementById('th').value=50;document.getElementById('hs').value=1;document.getElementById('ge').value=0;document.getElementById('em').value=0;document.getElementById('ot').value=0;document.getElementById('gs').value=40;goS(1);}
+rend();
+</script>
